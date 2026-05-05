@@ -13,14 +13,7 @@ app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "super-secret-jwt-key")
 app.config["JWT_ACCESS_LIFESPAN"] = {"hours": 24}
 app.config["JWT_REFRESH_LIFESPAN"] = {"days": 30}
 
-# En PythonAnywhere el host MySQL es sgwb1ly152.mysql.pythonanywhere-services.com
-db_user = os.environ.get("DATABASE_USER", "sgwb1ly152")
-db_pass = os.environ.get("DATABASE_PASSWORD", "")
-db_host = os.environ.get("DATABASE_HOST", "sgwb1ly152.mysql.pythonanywhere-services.com")
-db_port = os.environ.get("DATABASE_PORT", "3306")
-db_name = os.environ.get("DATABASE_NAME", "sgwb1ly152$flask_database")
-
-app.config["SQLALCHEMY_DATABASE_URI"] = f"mysql+pymysql://{db_user}:{db_pass}@{db_host}:{db_port}/{db_name}"
+app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:////home/sgwb1ly152/svaia-api/database.db"
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
 # CORS: acepta peticiones del frontend web (y del mismo servidor internamente)
